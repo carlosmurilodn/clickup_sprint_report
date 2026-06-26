@@ -1,0 +1,33 @@
+<% content_for(:title) { "Projetos | ClickUp Sprint Report" } %>
+
+<div class="w-full">
+  <h1 class="text-3xl font-bold text-gray-800 mb-2">Projetos</h1>
+  <p class="text-gray-600 mb-8">Selecione um projeto para visualizar suas sprints.</p>
+
+  <% if @projects.empty? %>
+    <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 px-6 py-4 rounded-lg">
+      <p class="font-medium">Nenhum projeto encontrado.</p>
+      <p class="text-sm mt-1">Verifique se o <code>CLICKUP_API_TOKEN</code> e <code>CLICKUP_TEAM_ID</code> estão configurados corretamente no arquivo <code>.env</code>.</p>
+    </div>
+  <% else %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @projects.each do |project| %>
+        <%= link_to project_sprints_path(project[:id]),
+                    class: "block bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-purple-300 transition-all duration-200" do %>
+          <div class="flex items-start justify-between">
+            <div>
+              <h2 class="text-lg font-semibold text-gray-800"><%= project[:name] %></h2>
+              <p class="text-sm text-gray-500 mt-1">Space: <%= project[:space_name] %></p>
+            </div>
+            <span class="bg-purple-100 text-purple-700 text-xs font-medium px-2.5 py-1 rounded-full">
+              <%= project[:task_count] || 0 %> tasks
+            </span>
+          </div>
+          <div class="mt-4 text-purple-600 text-sm font-medium">
+            Ver sprints →
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,58 @@
+<% content_for(:title) { "Sprints - #{@project_name} | ClickUp Sprint Report" } %>
+
+<div class="w-full">
+  <div class="mb-8">
+    <%= link_to root_path, class: "text-purple-600 hover:text-purple-800 text-sm font-medium" do %>
+      ← Voltar para projetos
+    <% end %>
+  </div>
+
+  <h1 class="text-3xl font-bold text-gray-800 mb-2"><%= @project_name %></h1>
+  <p class="text-gray-600 mb-8">Sprints ordenadas da mais recente para a mais antiga. Clique em "Exportar CSV" para baixar os dados.</p>
+
+  <% if @sprints.empty? %>
+    <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 px-6 py-4 rounded-lg">
+      <p class="font-medium">Nenhuma sprint encontrada neste projeto.</p>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Sprint</th>
+            <th class="text-center px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Tasks</th>
+            <th class="text-center px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Início</th>
+            <th class="text-center px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Fim</th>
+            <th class="text-center px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Ação</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <% @sprints.each do |sprint| %>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4">
+                <span class="font-medium text-gray-800"><%= sprint[:name] %></span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <span class="bg-gray-100 text-gray-700 text-sm font-medium px-2.5 py-1 rounded-full">
+                  <%= sprint[:task_count] || 0 %>
+                </span>
+              </td>
+              <td class="px-6 py-4 text-center text-sm text-gray-600">
+                <%= sprint[:start_date] %>
+              </td>
+              <td class="px-6 py-4 text-center text-sm text-gray-600">
+                <%= sprint[:due_date] %>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <%= link_to "Exportar CSV",
+                            export_project_sprint_path(@folder_id, sprint[:id]),
+                            class: "inline-flex items-center bg-purple-600 text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-purple-700 transition-colors",
+                            data: { turbo: false } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
